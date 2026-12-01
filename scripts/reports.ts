@@ -1,9 +1,25 @@
 /// <reference types="@types/node" />
 
+import { registerHooks } from "node:module";
+
 import ambassadors, { type AmbassadorKey } from "../src/ambassadors/core.ts";
 import { isActiveAmbassadorKey } from "../src/ambassadors/filters.ts";
 import { getSpecies } from "../src/ambassadors/species.ts";
 import { getAmbassadorEpisodes } from "../src/animal-quest.ts";
+
+// Stub asset imports, as Node.js cannot load them, so we can access the image and sound data
+registerHooks({
+  load: (url, context, nextLoad) =>
+    /\.(png|jpe?g|mp3)$/.test(url)
+      ? {
+          format: "module",
+          source: `export default ${JSON.stringify(url)};`,
+          shortCircuit: true,
+        }
+      : nextLoad(url, context),
+});
+const { ambassadorIconImages } = await import("../src/ambassadors/images.ts");
+const { getAmbassadorSounds } = await import("../src/ambassadors/sounds.ts");
 
 const active = Object.keys(ambassadors).filter(isActiveAmbassadorKey);
 
@@ -59,6 +75,20 @@ console.log(
         `The following ${plural(count, "ambassador is", "ambassadors are")} not in any Animal Quest episode in \`src/animal-quest.ts\`:`,
       complete: "All active ambassadors are in an Animal Quest episode!",
       missing: active.filter((key) => !getAmbassadorEpisodes(key)),
+    }),
+    section({
+      title: "Missing icons",
+      description: (count) =>
+        `The following ${plural(count, "ambassador does", "ambassadors do")} not have an icon in \`src/ambassadors/images.ts\`:`,
+      complete: "All active ambassadors have an icon!",
+      missing: active.filter((key) => !ambassadorIconImages[key]),
+    }),
+    section({
+      title: "Missing sounds",
+      description: (count) =>
+        `The following ${plural(count, "ambassador does", "ambassadors do")} not have a sound in \`src/ambassadors/sounds.ts\`:`,
+      complete: "All active ambassadors have a sound!",
+      missing: active.filter((key) => !getAmbassadorSounds(key)),
     }),
   ].join("\n\n"),
 );
