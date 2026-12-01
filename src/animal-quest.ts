@@ -163,7 +163,7 @@ const animalQuest: Readonly<AnimalQuest[]> = [
     prezi: "sXfJmJqLTcsqgWc5vaaV",
     ambassadors: {
       featured: ["mia"],
-      related: [],
+      related: ["tipsy"],
     },
   },
   {
@@ -435,7 +435,7 @@ const animalQuest: Readonly<AnimalQuest[]> = [
     prezi: "bPVYufbplQi1UNdFbpSF",
     ambassadors: {
       featured: ["awa", "akela"],
-      related: ["timber"],
+      related: ["timber", "roxy"],
     },
   },
 ] as const;
