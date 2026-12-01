@@ -30,7 +30,7 @@ const section = ({
   missing,
 }: {
   title: string;
-  description: (count: number) => string;
+  description: string;
   complete: string;
   missing: AmbassadorKey[];
 }) =>
@@ -39,54 +39,56 @@ const section = ({
     "",
     ...(missing.length
       ? [
-          description(missing.length),
+          description,
+          "",
+          "<details open>",
+          `<summary>${missing.length} active ambassador${missing.length === 1 ? "" : "s"}</summary>`,
           "",
           ...missing.map((key) => {
             const ambassador = ambassadors[key];
             return `- ${ambassador.name} (\`${key}\`, ${getSpecies(ambassador.species).name})`;
           }),
+          "",
+          "</details>",
         ]
       : [`${complete} :tada:`]),
   ].join("\n");
-
-const plural = (count: number, singular: string, plural: string) =>
-  `${count} active ${count === 1 ? singular : plural}`;
 
 console.log(
   [
     "This issue lists active ambassadors that are missing data.",
     section({
       title: "Missing facts",
-      description: (count) =>
-        `The following ${plural(count, "ambassador does", "ambassadors do")} not have a \`fact\` in \`src/ambassadors/core.ts\`:`,
+      description:
+        "These active ambassadors do not have a `fact` in `src/ambassadors/core.ts`:",
       complete: "All active ambassadors have a fact!",
       missing: active.filter((key) => !("fact" in ambassadors[key])),
     }),
     section({
       title: "Missing playlists",
-      description: (count) =>
-        `The following ${plural(count, "ambassador does", "ambassadors do")} not have a \`playlist\` in \`src/ambassadors/core.ts\`:`,
+      description:
+        "These active ambassadors do not have a `playlist` in `src/ambassadors/core.ts`:",
       complete: "All active ambassadors have a playlist!",
       missing: active.filter((key) => !("playlist" in ambassadors[key])),
     }),
     section({
       title: "Missing Animal Quest episodes",
-      description: (count) =>
-        `The following ${plural(count, "ambassador is", "ambassadors are")} not in any Animal Quest episode in \`src/animal-quest.ts\`:`,
+      description:
+        "These active ambassadors are not in any Animal Quest episode in `src/animal-quest.ts`:",
       complete: "All active ambassadors are in an Animal Quest episode!",
       missing: active.filter((key) => !getAmbassadorEpisodes(key)),
     }),
     section({
       title: "Missing icons",
-      description: (count) =>
-        `The following ${plural(count, "ambassador does", "ambassadors do")} not have an icon in \`src/ambassadors/images.ts\`:`,
+      description:
+        "These active ambassadors do not have an icon in `src/ambassadors/images.ts`:",
       complete: "All active ambassadors have an icon!",
       missing: active.filter((key) => !ambassadorIconImages[key]),
     }),
     section({
       title: "Missing sounds",
-      description: (count) =>
-        `The following ${plural(count, "ambassador does", "ambassadors do")} not have a sound in \`src/ambassadors/sounds.ts\`:`,
+      description:
+        "These active ambassadors do not have a sound in `src/ambassadors/sounds.ts`:",
       complete: "All active ambassadors have a sound!",
       missing: active.filter((key) => !getAmbassadorSounds(key)),
     }),
