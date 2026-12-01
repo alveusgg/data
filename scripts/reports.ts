@@ -60,35 +60,35 @@ console.log(
     section({
       title: "Missing facts",
       description:
-        "These active ambassadors do not have a `fact` in `src/ambassadors/core.ts`:",
+        "These active ambassadors do not have a `fact` in [`src/ambassadors/core.ts`](https://github.com/alveusgg/data/blob/main/src/ambassadors/core.ts):",
       complete: "All active ambassadors have a fact!",
       missing: active.filter((key) => !("fact" in ambassadors[key])),
     }),
     section({
       title: "Missing playlists",
       description:
-        "These active ambassadors do not have a `playlist` in `src/ambassadors/core.ts`:",
+        "These active ambassadors do not have a `playlist` in [`src/ambassadors/core.ts`](https://github.com/alveusgg/data/blob/main/src/ambassadors/core.ts):",
       complete: "All active ambassadors have a playlist!",
       missing: active.filter((key) => !("playlist" in ambassadors[key])),
     }),
     section({
       title: "Missing Animal Quest episodes",
       description:
-        "These active ambassadors are not in any Animal Quest episode in `src/animal-quest.ts`:",
+        "These active ambassadors are not in any Animal Quest episode in [`src/animal-quest.ts`](https://github.com/alveusgg/data/blob/main/src/animal-quest.ts):",
       complete: "All active ambassadors are in an Animal Quest episode!",
       missing: active.filter((key) => !getAmbassadorEpisodes(key)),
     }),
     section({
       title: "Missing icons",
       description:
-        "These active ambassadors do not have an icon in `src/ambassadors/images.ts`:",
+        "These active ambassadors do not have an icon in [`src/ambassadors/images.ts`](https://github.com/alveusgg/data/blob/main/src/ambassadors/images.ts):",
       complete: "All active ambassadors have an icon!",
       missing: active.filter((key) => !ambassadorIconImages[key]),
     }),
     section({
       title: "Missing sounds",
       description:
-        "These active ambassadors do not have a sound in `src/ambassadors/sounds.ts`:",
+        "These active ambassadors do not have a sound in [`src/ambassadors/sounds.ts`](https://github.com/alveusgg/data/blob/main/src/ambassadors/sounds.ts):",
       complete: "All active ambassadors have a sound!",
       missing: active.filter((key) => !getAmbassadorSounds(key)),
     }),
