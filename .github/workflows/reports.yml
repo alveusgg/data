@@ -1,0 +1,85 @@
+name: Reports
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: true
+
+    permissions:
+      contents: read
+      issues: write
+      packages: read
+
+    steps:
+      - name: Checkout commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }} # ensure we're not checking out an outdated commit from concurrency
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Authenticate GitHub Package Registry
+        run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
+
+      - name: Install dependencies
+        run: pnpm ci
+
+      - name: Generate reports
+        run: |
+          set -e -o pipefail
+
+          pnpm --silent reports > "$RUNNER_TEMP/reports.md"
+          
+          cat <<EOF >> "$RUNNER_TEMP/reports.md"
+
+          ---
+
+          Generated via \`pnpm reports\`.
+
+          Check the latest workflow logs at <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}>.
+          EOF
+
+      - name: Create or update issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: Ambassador data dashboard
+        run: |
+          set -e -o pipefail
+
+          ISSUE=$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/issues" \
+            -f state=all -f "creator=github-actions[bot]" -f per_page=100 |
+            jq -c --arg title "$TITLE" '
+              [.[][] | select(.title == $title and (has("pull_request") | not)) | {number, state}]
+              | min_by(.number) // empty
+            ')
+
+          if [ -z "$ISSUE" ]; then
+            echo "Creating issue"
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/reports.md"
+            exit 0
+          fi
+
+          ISSUE_NUMBER=$(echo "$ISSUE" | jq -r .number)
+          echo "Updating issue #$ISSUE_NUMBER"
+          gh issue edit "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/reports.md"
+
+          if [ "$(echo "$ISSUE" | jq -r .state)" = "closed" ]; then
+            echo "Reopening issue #$ISSUE_NUMBER"
+            gh issue reopen "$ISSUE_NUMBER"
+          fi
