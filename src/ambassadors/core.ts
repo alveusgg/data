@@ -829,25 +829,6 @@ const ambassadors = {
     homepage: null,
     plush: null,
   },
-  barbaraBakedBean: {
-    name: "Barbara / Baked Bean",
-    alternate: [],
-    commands: ["barbara", "bakedbean"],
-    species: "cockroachMadagascarHissing",
-    sex: null,
-    birth: null,
-    arrival: "2022-01",
-    retired: null,
-    enclosure: "critters",
-    story:
-      "Our cockroach colony was started with 7 roaches that were part of an educational colony at a school in Pennsylvania.",
-    mission:
-      "They are ambassadors for the importance of invertebrates and the misconceptions they face.",
-    clips: [],
-    playlist: { id: "PLIwu72K9NwgbyL3RdOOtu6yHwbvNhvuc_", label: "Bug" },
-    homepage: null,
-    plush: null,
-  },
   marty: {
     name: "Marty",
     alternate: [],
@@ -964,6 +945,25 @@ const ambassadors = {
       "Our tarantulas were captive bred by an entomologist before being donated to Alveus.",
     mission:
       "She is here to help people overcome their misconceptions towards spiders and to teach people about how important spiders are in our ecosystems.",
+    clips: [],
+    playlist: { id: "PLIwu72K9NwgbyL3RdOOtu6yHwbvNhvuc_", label: "Bug" },
+    homepage: null,
+    plush: null,
+  },
+  barbaraBakedBean: {
+    name: "Barbara / Baked Bean",
+    alternate: [],
+    commands: ["barbara", "bakedbean"],
+    species: "cockroachMadagascarHissing",
+    sex: null,
+    birth: null,
+    arrival: "2022-01",
+    retired: null,
+    enclosure: "critters",
+    story:
+      "Our cockroach colony was started with 7 roaches that were part of an educational colony at a school in Pennsylvania.",
+    mission:
+      "They are ambassadors for the importance of invertebrates and the misconceptions they face.",
     clips: [],
     playlist: { id: "PLIwu72K9NwgbyL3RdOOtu6yHwbvNhvuc_", label: "Bug" },
     homepage: null,
