@@ -58,6 +58,7 @@ const species = {
     birth: "egg",
     class: "aves",
   },
+
   blueFrontedAmazon: {
     name: "Blue-fronted Amazon",
     scientificName: "Amazona aestiva",
@@ -72,6 +73,22 @@ const species = {
     birth: "egg",
     class: "aves",
   },
+
+  boaConstrictorRedTailed: {
+    name: "Red-tailed Boa Constrictor",
+    scientificName: "Boa constrictor constrictor",
+    iucn: { id: 197462, assessment: 2486405, status: "LC/decreasing" },
+    native: "South America (tropical rainforests)",
+    // source: "https://en.wikipedia.org/wiki/Boa_constrictor"
+    lifespan: {
+      captivity: { min: 20, max: 40 },
+      wild: { min: 10, max: 20 },
+      // source: https://en.wikipedia.org/wiki/Boa_constrictor + https://www.nationalzoo.com.au/red-tailed-boa-constrictor + https://www.saczoo.org/red-tailed-boa
+    },
+    birth: "live",
+    class: "reptilia",
+  },
+
   bullfrogAfrican: {
     name: "African Bullfrog",
     scientificName: "Pyxicephalus adspersus",

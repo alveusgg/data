@@ -63,6 +63,11 @@ import buttImage1 from "../assets/ambassadors/butt/01.jpg";
 import buttImage2 from "../assets/ambassadors/butt/02.jpg";
 import buttImage3 from "../assets/ambassadors/butt/03.jpg";
 
+import chiaImage1 from "../assets/ambassadors/chia/01.jpg";
+import chiaImage2 from "../assets/ambassadors/chia/02.jpg";
+import chiaImage3 from "../assets/ambassadors/chia/03.jpg";
+import chiaImage4 from "../assets/ambassadors/chia/04.jpg";
+
 import chipsAhoyImage1 from "../assets/ambassadors/chipsAhoy/01.jpg";
 import chipsAhoyImage2 from "../assets/ambassadors/chipsAhoy/02.jpg";
 import chipsAhoyImageIcon from "../assets/ambassadors/chipsAhoy/icon.png";
@@ -435,6 +440,28 @@ const ambassadorImages: {
     { src: buttImage1, alt: "Butt the Mexican Butterwort Plant" },
     { src: buttImage2, alt: "Butt the Mexican Butterwort Plant" },
     { src: buttImage3, alt: "Butt the Mexican Butterwort Plant" },
+  ],
+  chia: [
+    {
+      src: chiaImage1,
+      alt: "Chia the Red-Tailed Boa Constrictor",
+      position: "55% 70%",
+    },
+    {
+      src: chiaImage2,
+      alt: "Chia the Red-Tailed Boa Constrictor",
+      position: "85% 85%",
+    },
+    {
+      src: chiaImage3,
+      alt: "Chia the Red-Tailed Boa Constrictor",
+      position: "75% 80%",
+    },
+    {
+      src: chiaImage4,
+      alt: "Chia the Red-Tailed Boa Constrictor",
+      position: "75% 95%",
+    },
   ],
   chipsAhoy: [
     { src: chipsAhoyImage1, alt: "Chips Ahoy the Rat" },

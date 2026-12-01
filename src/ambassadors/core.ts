@@ -809,6 +809,26 @@ const ambassadors = {
     homepage: null,
     plush: null,
   },
+  chia: {
+    name: "Chia",
+    alternate: [],
+    commands: ["chia"],
+    species: "boaConstrictorRedTailed",
+    sex: null,
+    birth: null,
+    arrival: "2026-10",
+    retired: null,
+    enclosure: "reptiles",
+    story:
+      "Chia was confiscated while being trafficked for the illegal pet trade and was transferred to the South Korea National Institute of Ecology. After living at the institute for two years, they were rehomed to Alveus.",
+    mission:
+      "They are an ambassador to teach people about responsible pet ownership, proper care for reptiles, and the illegal wildlife trade.",
+    fact: "Boa constrictors are non-venomous snakes that kill their prey by constriction. However, it is not suffocation from crushing that kills the prey, but rather the disruption of blood flow and subsequent circulatory failure.",
+    // Fact source: https://pubmed.ncbi.nlm.nih.gov/26202779/
+    clips: [],
+    homepage: null,
+    plush: null,
+  },
   barbaraBakedBean: {
     name: "Barbara / Baked Bean",
     alternate: [],
