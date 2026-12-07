@@ -1,11 +1,11 @@
-import ambassadors, { type Ambassador } from "./core.ts";
+import ambassadors, { isAmbassadorKey, type Ambassador } from "./core.ts";
 
 type AmbassadorsData = Record<string, Ambassador>;
 
 // Plush
 
 export type AmbassadorWithPlush<Base extends Ambassador = Ambassador> = Base & {
-  plush: Exclude<Base["plush"], null>;
+  plush: Exclude<Ambassador["plush"], undefined>;
 };
 
 export type AmbassadorWithPlushKey<
@@ -26,20 +26,19 @@ export type AmbassadorsWithPlush<
     : never;
 };
 
-export const isAmbassadorWithPlushKey = <
-  Items extends AmbassadorsData = typeof ambassadors,
->(
-  key: string,
-): key is AmbassadorWithPlushKey<Items> =>
-  key in ambassadors &&
-  ambassadors[key as keyof typeof ambassadors].plush !== null;
-
 export const isAmbassadorWithPlush = <
   Items extends AmbassadorsData = typeof ambassadors,
 >(
   ambassador: Items[keyof Items],
 ): ambassador is AmbassadorWithPlush<Items[keyof Items]> =>
-  ambassador.plush !== null;
+  ambassador.plush !== undefined;
+
+export const isAmbassadorWithPlushKey = <
+  Items extends AmbassadorsData = typeof ambassadors,
+>(
+  key: string,
+): key is AmbassadorWithPlushKey<Items> =>
+  isAmbassadorKey(key) && isAmbassadorWithPlush(ambassadors[key]);
 
 export const isAmbassadorWithPlushEntry = <
   Items extends AmbassadorsData = typeof ambassadors,
@@ -72,20 +71,19 @@ export type ActiveAmbassadors<
     : never;
 };
 
-export const isActiveAmbassadorKey = <
-  Items extends AmbassadorsData = typeof ambassadors,
->(
-  key: string,
-): key is ActiveAmbassadorKey<Items> =>
-  key in ambassadors &&
-  ambassadors[key as keyof typeof ambassadors].retired === null;
-
 export const isActiveAmbassador = <
   Items extends AmbassadorsData = typeof ambassadors,
 >(
   ambassador: Items[keyof Items],
 ): ambassador is ActiveAmbassador<Items[keyof Items]> =>
   ambassador.retired === null;
+
+export const isActiveAmbassadorKey = <
+  Items extends AmbassadorsData = typeof ambassadors,
+>(
+  key: string,
+): key is ActiveAmbassadorKey<Items> =>
+  isAmbassadorKey(key) && isActiveAmbassador(ambassadors[key]);
 
 export const isActiveAmbassadorEntry = <
   Items extends AmbassadorsData = typeof ambassadors,
