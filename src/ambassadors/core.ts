@@ -746,6 +746,7 @@ const ambassadors = {
     fact: "Monitor lizards, including the Black-throated Monitor, are well known to display exceptional cognitive abilities. They've been observed being able to solve simple puzzles for food as well as recognizing their keepers individually.",
     // Fact source: https://pubmed.ncbi.nlm.nih.gov/17899226/ + https://www.academia.edu/101100829/Keeper_Dragon_Behavioural_Differences_in_Two_Komodo_Dragon_Varanus_komodoensis_Brothers_During_Training
     clips: [],
+    playlist: { id: "PLCKye-vfw9YY" },
     homepage: null,
     plush: null,
   },
@@ -766,6 +767,7 @@ const ambassadors = {
     fact: "Tokay geckos, like Barong, are the second-largest species of gecko in the world, with females growing up to 12 inches (30 cm) long and weighing around 9-12 ounces (250-350 grams).",
     // Fact source: https://nationalzoo.si.edu/animals/tokay-gecko + https://www.saczoo.org/tokay-gecko
     clips: [],
+    playlist: { id: "PLPbz3B2mC9kk" },
     homepage: null,
     plush: null,
   },
@@ -786,6 +788,7 @@ const ambassadors = {
     fact: "Tokay geckos communicate vocally, similar to birds and mammals, using a range of different vocalizations, including for defense and during mating season.",
     // Fact source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5454267/
     clips: [],
+    playlist: { id: "PLPbz3B2mC9kk" },
     homepage: null,
     plush: null,
   },
@@ -806,6 +809,7 @@ const ambassadors = {
     fact: "Fly River turtles are known for their distinctive pig-like snout, leading to their other common name, the pig-nosed turtle. Their snout allows them to remain submerged and hidden under the surface of the water while still being able to breathe.",
     // Fact source: https://nationalzoo.si.edu/animals/fly-river-turtle
     clips: [],
+    playlist: { id: "PLFDiDDzRH0ik" },
     homepage: null,
     plush: null,
   },
@@ -826,6 +830,7 @@ const ambassadors = {
     fact: "Boa constrictors are non-venomous snakes that kill their prey by constriction. However, it is not suffocation from crushing that kills the prey, but rather the disruption of blood flow and subsequent circulatory failure.",
     // Fact source: https://pubmed.ncbi.nlm.nih.gov/26202779/
     clips: [],
+    playlist: { id: "PLRY08QY19KP0" },
     homepage: null,
     plush: null,
   },
