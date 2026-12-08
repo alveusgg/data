@@ -237,7 +237,7 @@ const species = {
   crowAmerican: {
     name: "American Crow",
     scientificName: "Corvus brachyrhynchos",
-    iucn: { id: 22705990, assessment: 131945410, status: "LC/increasing" },
+    iucn: { id: 288178302, assessment: 139830960, status: "LC" },
     native: "North America (forests)",
     // source: "https://en.wikipedia.org/wiki/American_crow"
     lifespan: {
