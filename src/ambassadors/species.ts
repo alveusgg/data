@@ -267,7 +267,7 @@ const species = {
   emu: {
     name: "Emu",
     scientificName: "Dromaius novaehollandiae",
-    iucn: { id: 22678117, assessment: 131902466, status: "LC" },
+    iucn: { id: 22733570, assessment: 285754075, status: "LC" },
     native: "Australia (savannah woodlands and sclerophyll forests)",
     // source: "https://en.wikipedia.org/wiki/Emu"
     lifespan: {
