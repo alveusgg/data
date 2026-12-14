@@ -2,6 +2,9 @@ strictPeerDependencies: true
 dedupePeers: true
 autoDedupe: true
 
+lockfile:
+  includeResolutionSettings: true
+
 allowBuilds:
   esbuild: true
   sharp: true
