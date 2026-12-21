@@ -8,3 +8,6 @@ lockfile:
 allowBuilds:
   esbuild: true
   sharp: true
+
+skills:
+  dirs: []
