@@ -32,6 +32,7 @@
     "populate": "tsx scripts/optimize.ts",
     "iucn": "tsx scripts/iucn.ts",
     "reports": "tsx scripts/reports.ts",
+    "fossabot": "tsx scripts/fossabot.ts",
     "prepare": "husky"
   },
   "type": "module",
